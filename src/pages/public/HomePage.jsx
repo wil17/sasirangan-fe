@@ -4,105 +4,200 @@ import api from '../../services/api'
 import { formatRupiah, MOTIF_LABELS, PRODUCT_TYPE_LABELS } from '../../utils/helpers'
 import {
   ArrowRight, Star, ShieldCheck, Leaf, Award, MapPin,
-  Search, TrendingUp, Package, Sparkles
+  Search, Package, Sparkles, Scissors, Heart, ChevronRight
 } from 'lucide-react'
 
-// ── Unsplash sasirangan-themed images (real fabric photos) ────────────────
+// ── Images ────────────────────────────────────────────────────────────────
 const HERO_IMGS = [
-  'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80',
-  'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800&q=80',
-  'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80',
+  'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800&q=80&auto=format&fit=crop',
 ]
 
 const PRODUCT_IMGS = [
-  'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=75',
-  'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=75',
-  'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=75',
-  'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75',
-  'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400&q=75',
-  'https://images.unsplash.com/photo-1571945192237-4734538952d8?w=400&q=75',
-  'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=400&q=75',
-  'https://images.unsplash.com/photo-1582418702059-97ebafb35d09?w=400&q=75',
+  'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=400&q=75&auto=format&fit=crop',
 ]
 
-// ── Motif category config ─────────────────────────────────────────────────
+const FABRIC_IMGS = PRODUCT_IMGS
+
+// ── Motif categories ──────────────────────────────────────────────────────
 const MOTIF_CONFIG = [
-  { key:'kembang',        emoji:'🌸', color:'#F9E4D4', text:'#7A4E33' },
-  { key:'geometris',      emoji:'◆',  color:'#EDE4D4', text:'#5C4033' },
-  { key:'banjar_classic', emoji:'🏛',  color:'#FBF0C4', text:'#7A5800' },
-  { key:'naga_balimbur',  emoji:'🐉',  color:'#E8F4F0', text:'#1A5C4A' },
-  { key:'hiris_pudak',    emoji:'🌿',  color:'#EEF0E8', text:'#3A5020' },
-  { key:'awan_berarak',   emoji:'☁️',  color:'#E8EFF9', text:'#2A4070' },
+  { key:'kembang',        label:'Kembang',        emoji:'🌸', bg:'#FAE8DC', accent:'#9C4A1A' },
+  { key:'geometris',      label:'Geometris',       emoji:'◆',  bg:'#EDE0CC', accent:'#5C4020' },
+  { key:'banjar_classic', label:'Banjar Classic',  emoji:'🏛',  bg:'#FDF5DA', accent:'#8A6300' },
+  { key:'naga_balimbur',  label:'Naga Balimbur',   emoji:'🐉',  bg:'#E4F1EC', accent:'#1A5040' },
+  { key:'hiris_pudak',    label:'Hiris Pudak',     emoji:'🌿',  bg:'#EBF0E0', accent:'#3A5018' },
+  { key:'awan_berarak',   label:'Awan Berarak',    emoji:'☁️',  bg:'#E4EDF8', accent:'#20386A' },
+  { key:'tampuk_manggis', label:'Tampuk Manggis',  emoji:'🌺',  bg:'#F5E4EE', accent:'#7A1E5C' },
+  { key:'daun_jeruju',    label:'Daun Jeruju',     emoji:'🍃',  bg:'#E8F0E4', accent:'#2C5020' },
 ]
 
-// ── Product card ─────────────────────────────────────────────────────────
+// ── Product card ──────────────────────────────────────────────────────────
 const ProductCard = ({ product, index }) => {
   const img = product.images?.find(i => i.is_primary)?.url
     || product.images?.[0]?.url
-    || PRODUCT_IMGS[index % PRODUCT_IMGS.length]
+    || FABRIC_IMGS[index % FABRIC_IMGS.length]
 
   return (
-    <Link to={`/products/${product.slug}`}
-      className="card-product group anim-fade-up"
-      style={{animationDelay:`${index * 0.07}s`, opacity: 0}}>
-      {/* Image */}
-      <div className="relative overflow-hidden" style={{aspectRatio:'4/3', background:'var(--c-sand-200)'}}>
-        <img src={img} alt={product.name} className="card-product__img"
-          onError={e => { e.target.src = PRODUCT_IMGS[index % PRODUCT_IMGS.length] }}/>
-        {/* Badges */}
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
+    <Link
+      to={`/products/${product.slug}`}
+      className="group block"
+      style={{
+        animation: `fadeUp 0.5s ease both`,
+        animationDelay: `${index * 0.07}s`,
+      }}
+    >
+      {/* Image container */}
+      <div
+        className="relative overflow-hidden mb-3"
+        style={{
+          borderRadius: '14px',
+          aspectRatio: '3/4',
+          background: 'var(--c-sand-200)',
+        }}
+      >
+        <img
+          src={img} alt={product.name}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
+          style={{ transition: 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)' }}
+          onError={e => { e.target.src = FABRIC_IMGS[index % FABRIC_IMGS.length] }}
+        />
+
+        {/* Top badges */}
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           <span className="badge badge-gold">Handmade</span>
-          {product.is_custom_order && <span className="badge badge-brown">Custom</span>}
+          {product.is_custom_order && (
+            <span className="badge badge-brown">Custom</span>
+          )}
         </div>
-        {/* Quick view overlay */}
-        <div className="absolute inset-0 bg-brown-900/0 group-hover:bg-brown-900/20 transition-all duration-300 flex items-center justify-center">
-          <span className="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0
-            bg-white text-brown-800 text-xs font-semibold px-4 py-2 rounded-full shadow-warm"
-            style={{fontFamily:'var(--font-body)', color:'var(--c-brown-800)'}}>
-            Lihat Detail
+
+        {/* Wishlist button */}
+        <button
+          className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200"
+          style={{ background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(8px)' }}
+          onClick={e => { e.preventDefault() }}
+        >
+          <Heart size={14} style={{ color: 'var(--c-brown-500)' }} />
+        </button>
+
+        {/* Hover reveal */}
+        <div
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center py-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300"
+          style={{ background: 'linear-gradient(0deg, rgba(42,27,18,0.82) 0%, transparent 100%)' }}
+        >
+          <span className="text-white text-xs font-semibold tracking-wide" style={{ fontFamily: 'var(--font-body)' }}>
+            Lihat Detail →
           </span>
         </div>
       </div>
+
       {/* Info */}
-      <div className="p-3.5">
-        <p className="text-xs mb-0.5 truncate" style={{color:'var(--c-brown-300)', fontFamily:'var(--font-body)'}}>
+      <div className="px-1">
+        <p className="text-xs truncate mb-0.5" style={{ color: 'var(--c-brown-300)', fontFamily: 'var(--font-body)' }}>
           {product.shop?.name}
         </p>
-        <h3 className="text-sm font-medium line-clamp-2 mb-2 leading-snug"
-          style={{color:'var(--c-brown-800)', fontFamily:'var(--font-body)', fontWeight:500}}>
+        <h3
+          className="text-sm font-medium line-clamp-2 mb-2 leading-snug"
+          style={{ color: 'var(--c-brown-800)', fontFamily: 'var(--font-body)' }}
+        >
           {product.name}
         </h3>
-        {/* Rating */}
-        <div className="flex items-center gap-1 mb-2.5">
-          <div className="flex gap-0.5">
-            {[1,2,3,4,5].map(s => (
-              <Star key={s} size={11}
-                fill={s <= Math.round(product.rating_avg||0) ? '#D4A017' : 'none'}
-                stroke={s <= Math.round(product.rating_avg||0) ? '#D4A017' : '#C9AD93'}
-                strokeWidth={1.5}/>
-            ))}
+        <div className="flex items-center justify-between">
+          <p className="font-semibold text-sm" style={{ color: 'var(--c-brown-700)', fontFamily: 'var(--font-body)' }}>
+            {formatRupiah(product.base_price)}
+          </p>
+          <div className="flex items-center gap-0.5">
+            <Star size={10} fill="#D4A017" stroke="none" />
+            <span className="text-xs" style={{ color: 'var(--c-brown-400)', fontFamily: 'var(--font-body)' }}>
+              {(product.rating_avg || 0).toFixed(1)}
+            </span>
           </div>
-          <span className="text-xs" style={{color:'var(--c-brown-400)', fontFamily:'var(--font-body)'}}>
-            ({product.rating_count || 0})
-          </span>
         </div>
-        {/* Price */}
-        <p className="font-semibold text-base" style={{color:'var(--c-brown-700)', fontFamily:'var(--font-body)'}}>
-          {formatRupiah(product.base_price)}
-        </p>
       </div>
     </Link>
   )
 }
 
 const ProductSkeleton = () => (
-  <div className="card-product">
-    <div className="skeleton" style={{aspectRatio:'4/3'}}/>
-    <div className="p-3.5 space-y-2">
-      <div className="skeleton h-3 w-1/2"/>
-      <div className="skeleton h-4 w-full"/>
-      <div className="skeleton h-4 w-3/4"/>
-      <div className="skeleton h-5 w-1/3 mt-1"/>
+  <div>
+    <div className="skeleton mb-3" style={{ borderRadius: '14px', aspectRatio: '3/4' }} />
+    <div className="px-1 space-y-2">
+      <div className="skeleton h-3 w-1/2" />
+      <div className="skeleton h-4 w-full" />
+      <div className="skeleton h-4 w-3/4" />
+      <div className="skeleton h-4 w-1/3" />
+    </div>
+  </div>
+)
+
+// ── MotifCard component ───────────────────────────────────────────────────
+const MotifCard = ({ motif, index }) => (
+  <Link
+    to={`/products?motif_category=${motif.key}`}
+    className="group relative flex flex-col items-center justify-center gap-2.5 py-5 px-3 rounded-2xl transition-all duration-200 hover:shadow-warm hover:-translate-y-1"
+    style={{
+      background: motif.bg,
+      border: `1.5px solid ${motif.bg}`,
+      animationDelay: `${index * 0.05}s`,
+    }}
+  >
+    <span
+      className="text-3xl transition-transform duration-300 group-hover:scale-110"
+      style={{ filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.1))' }}
+    >
+      {motif.emoji}
+    </span>
+    <span
+      className="text-xs font-semibold text-center leading-tight"
+      style={{ color: motif.accent, fontFamily: 'var(--font-body)', letterSpacing: '0.01em' }}
+    >
+      {motif.label}
+    </span>
+    <ChevronRight
+      size={12}
+      className="absolute right-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
+      style={{ color: motif.accent }}
+    />
+  </Link>
+)
+
+// ── CustomOrderBanner ─────────────────────────────────────────────────────
+const CustomOrderBanner = () => (
+  <div
+    className="relative overflow-hidden rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+    style={{
+      background: 'linear-gradient(135deg, var(--c-brown-800) 0%, #5C3422 60%, #8A4E2A 100%)',
+    }}
+  >
+    <div className="absolute inset-0 batik-bg opacity-15" />
+    <div className="relative z-10">
+      <div className="flex items-center gap-2 mb-3">
+        <Scissors size={16} style={{ color: 'var(--c-gold-400)' }} />
+        <span className="text-xs font-bold tracking-widest uppercase" style={{ color: 'var(--c-gold-400)', fontFamily: 'var(--font-body)' }}>
+          Layanan Eksklusif
+        </span>
+      </div>
+      <h3
+        className="font-display text-2xl md:text-3xl font-semibold text-white mb-2"
+        style={{ lineHeight: 1.2 }}
+      >
+        Pesan Sesuai<br />
+        <span style={{ color: 'var(--c-gold-300)', fontStyle: 'italic' }}>Keinginan Anda</span>
+      </h3>
+      <p className="text-sm" style={{ color: 'rgba(255,255,255,0.65)', fontFamily: 'var(--font-body)', maxWidth: '380px' }}>
+        Buat kain Sasirangan dengan motif, warna, dan ukuran yang Anda tentukan sendiri.
+        Langsung dari tangan pengrajin pilihan.
+      </p>
+    </div>
+    <div className="relative z-10 flex-shrink-0">
+      <Link to="/products?is_custom_order=1" className="btn-gold flex items-center gap-2 whitespace-nowrap">
+        <Scissors size={15} /> Pesan Custom Sekarang
+      </Link>
     </div>
   </div>
 )
@@ -126,220 +221,299 @@ export default function HomePage() {
     }).finally(() => setLoading(false))
   }, [])
 
-  // Hero image cycle
   useEffect(() => {
-    const t = setInterval(() => setHeroIdx(i => (i+1) % HERO_IMGS.length), 5000)
+    const t = setInterval(() => setHeroIdx(i => (i + 1) % HERO_IMGS.length), 5500)
     return () => clearInterval(t)
   }, [])
 
   return (
-    <div style={{background:'var(--c-sand-100)'}}>
+    <div style={{ background: 'var(--c-sand-100)' }}>
 
-      {/* ════════════════════════════════════════════════════════
-          HERO SECTION
-      ════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden" style={{minHeight:'88vh', display:'flex', alignItems:'center'}}>
-        {/* Background */}
+      {/* ══════════════════════════════════════════════════════
+          HERO
+      ══════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden" style={{ minHeight: '92vh', display: 'flex', alignItems: 'center' }}>
+
+        {/* Background slideshow */}
         <div className="absolute inset-0">
           {HERO_IMGS.map((src, i) => (
-            <div key={i} className="absolute inset-0 transition-opacity duration-1000"
-              style={{opacity: i === heroIdx ? 1 : 0}}>
-              <img src={src} alt="" className="w-full h-full object-cover"/>
+            <div
+              key={i}
+              className="absolute inset-0 transition-opacity duration-1200"
+              style={{ opacity: i === heroIdx ? 1 : 0, transitionDuration: '1.2s' }}
+            >
+              <img src={src} alt="" className="w-full h-full object-cover" />
             </div>
           ))}
-          {/* Gradient overlay */}
-          <div className="absolute inset-0"
-            style={{background:'linear-gradient(105deg, rgba(42,27,18,0.92) 0%, rgba(63,42,30,0.85) 40%, rgba(92,64,51,0.6) 70%, rgba(42,27,18,0.4) 100%)'}}/>
-          {/* Batik subtle pattern overlay */}
-          <div className="absolute inset-0 batik-bg opacity-30"/>
+          {/* Multi-layer overlay for depth */}
+          <div className="absolute inset-0" style={{
+            background: 'linear-gradient(110deg, rgba(30,17,10,0.93) 0%, rgba(50,32,20,0.88) 38%, rgba(80,50,35,0.65) 65%, rgba(30,17,10,0.45) 100%)'
+          }} />
+          {/* Batik pattern on top */}
+          <div className="absolute inset-0 batik-bg" style={{ opacity: 0.22 }} />
+          {/* Bottom fade */}
+          <div className="absolute bottom-0 left-0 right-0 h-40" style={{
+            background: 'linear-gradient(0deg, var(--c-sand-100) 0%, transparent 100%)'
+          }} />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            {/* Label */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 anim-fade-up"
-              style={{background:'rgba(212,160,23,0.18)', border:'1px solid rgba(212,160,23,0.35)'}}>
-              <Sparkles size={13} style={{color:'var(--c-gold-300)'}}/>
-              <span className="text-xs font-semibold tracking-widest uppercase"
-                style={{color:'var(--c-gold-300)', fontFamily:'var(--font-body)'}}>
-                Marketplace Resmi UMKM Banjar
+        {/* Hero content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-28">
+          <div className="max-w-xl">
+
+            {/* Badge */}
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-7"
+              style={{
+                background: 'rgba(212,160,23,0.16)',
+                border: '1px solid rgba(212,160,23,0.4)',
+                animation: 'fadeUp 0.6s ease both',
+              }}
+            >
+              <Sparkles size={12} style={{ color: 'var(--c-gold-300)' }} />
+              <span className="text-xs font-bold tracking-widest uppercase" style={{ color: 'var(--c-gold-300)', fontFamily: 'var(--font-body)' }}>
+                Marketplace UMKM Banjar
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-display anim-fade-up anim-delay-1"
-              style={{fontSize:'clamp(2.4rem, 5vw, 3.5rem)', fontWeight:600, color:'white', lineHeight:1.1}}>
-              Warisan Motif<br/>
-              <span style={{color:'var(--c-gold-300)', fontStyle:'italic'}}>Sasirangan</span><br/>
+            <h1
+              className="font-display text-white mb-6"
+              style={{
+                fontSize: 'clamp(2.6rem, 6vw, 4rem)',
+                fontWeight: 600,
+                lineHeight: 1.08,
+                letterSpacing: '-0.02em',
+                animation: 'fadeUp 0.6s ease 0.1s both',
+              }}
+            >
+              Warisan Motif<br />
+              <span style={{ color: 'var(--c-gold-300)', fontStyle: 'italic' }}>Sasirangan</span><br />
               untuk Dunia
             </h1>
 
-            <p className="mt-5 text-base leading-relaxed anim-fade-up anim-delay-2"
-              style={{color:'rgba(255,255,255,0.72)', maxWidth:'440px', fontFamily:'var(--font-body)'}}>
+            <p
+              className="text-base leading-relaxed mb-9"
+              style={{
+                color: 'rgba(255,255,255,0.68)',
+                fontFamily: 'var(--font-body)',
+                maxWidth: '420px',
+                animation: 'fadeUp 0.6s ease 0.18s both',
+              }}
+            >
               Temukan kain Sasirangan autentik langsung dari tangan pengrajin UMKM Banjarmasin.
               Setiap helai menyimpan cerita, setiap motif mewariskan budaya.
             </p>
 
-            {/* Search bar */}
-            <div className="mt-8 flex gap-2 max-w-md anim-fade-up anim-delay-3">
+            {/* Search */}
+            <div
+              className="flex gap-2 max-w-md mb-7"
+              style={{ animation: 'fadeUp 0.6s ease 0.26s both' }}
+            >
               <div className="relative flex-1">
-                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2" style={{color:'var(--c-brown-300)'}}/>
+                <Search
+                  size={16}
+                  className="absolute left-4 top-1/2 -translate-y-1/2"
+                  style={{ color: 'var(--c-brown-400)' }}
+                />
                 <input
                   value={searchQ}
                   onChange={e => setSearchQ(e.target.value)}
-                  onKeyDown={e => e.key==='Enter' && navigate(`/search?q=${searchQ}`)}
+                  onKeyDown={e => e.key === 'Enter' && navigate(`/search?q=${searchQ}`)}
                   placeholder="Cari motif kembang, sarung, mukena..."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-full text-sm outline-none"
+                  className="w-full pl-11 pr-4 py-3.5 text-sm outline-none"
                   style={{
-                    background:'rgba(255,255,255,0.95)',
-                    color:'var(--c-brown-800)',
-                    fontFamily:'var(--font-body)',
-                    border:'none',
-                    boxShadow:'0 4px 20px rgba(0,0,0,0.15)',
+                    background: 'rgba(255,255,255,0.96)',
+                    color: 'var(--c-brown-800)',
+                    fontFamily: 'var(--font-body)',
+                    borderRadius: '9999px',
+                    boxShadow: '0 4px 24px rgba(0,0,0,0.18)',
+                    border: 'none',
                   }}
                 />
               </div>
-              <button onClick={() => navigate(`/search?q=${searchQ}`)} className="btn-gold px-5">
+              <button
+                onClick={() => navigate(`/search?q=${searchQ}`)}
+                className="btn-gold px-6 flex-shrink-0"
+              >
                 Cari
               </button>
             </div>
 
-            {/* CTAs */}
-            <div className="mt-6 flex flex-wrap gap-3 anim-fade-up anim-delay-4">
+            {/* CTA buttons */}
+            <div
+              className="flex flex-wrap gap-3 mb-10"
+              style={{ animation: 'fadeUp 0.6s ease 0.34s both' }}
+            >
               <Link to="/products" className="btn-primary flex items-center gap-2">
-                Jelajahi Koleksi <ArrowRight size={16}/>
+                Jelajahi Koleksi <ArrowRight size={16} />
               </Link>
-              <Link to="/shops" className="btn-outline flex items-center gap-2"
-                style={{borderColor:'rgba(255,255,255,0.4)', color:'white'}}>
-                <MapPin size={16}/> Temukan Pengrajin
+              <Link
+                to="/shops"
+                className="btn-outline flex items-center gap-2"
+                style={{ borderColor: 'rgba(255,255,255,0.38)', color: 'white' }}
+              >
+                <MapPin size={15} /> Temukan Pengrajin
               </Link>
             </div>
 
             {/* Trust badges */}
-            <div className="mt-10 flex flex-wrap gap-5 anim-fade-up anim-delay-5">
+            <div
+              className="flex flex-wrap gap-5"
+              style={{ animation: 'fadeUp 0.6s ease 0.42s both' }}
+            >
               {[
-                { icon: ShieldCheck, label:'Produk Terverifikasi' },
-                { icon: Leaf,        label:'Pewarna Alam' },
-                { icon: Award,       label:'Handmade UMKM' },
+                { icon: ShieldCheck, label: 'Produk Terverifikasi' },
+                { icon: Leaf,        label: 'Pewarna Alam' },
+                { icon: Award,       label: 'Handmade UMKM' },
               ].map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-2">
-                  <Icon size={16} style={{color:'var(--c-gold-300)'}}/>
-                  <span className="text-xs font-medium" style={{color:'rgba(255,255,255,0.7)', fontFamily:'var(--font-body)'}}>
+                  <Icon size={15} style={{ color: 'var(--c-gold-400)' }} />
+                  <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.65)', fontFamily: 'var(--font-body)' }}>
                     {label}
                   </span>
                 </div>
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Hero right — floating product cards */}
-          <div className="hidden md:grid grid-cols-2 gap-3 anim-fade-up anim-delay-2">
-            {PRODUCT_IMGS.slice(0,4).map((img, i) => (
-              <div key={i}
-                className="rounded-2xl overflow-hidden shadow-warm-xl"
+        {/* Floating product mosaic — right side, desktop only */}
+        <div
+          className="hidden lg:block absolute right-0 top-0 bottom-0 w-[38%]"
+          style={{ animation: 'fadeUp 0.8s ease 0.3s both' }}
+        >
+          <div className="absolute inset-0 grid grid-cols-2 gap-2 p-8">
+            {FABRIC_IMGS.slice(0, 4).map((img, i) => (
+              <div
+                key={i}
+                className="relative overflow-hidden"
                 style={{
-                  aspectRatio: i === 0 ? '1' : i === 1 ? '3/4' : '1',
-                  transform: i % 2 === 0 ? 'rotate(-1.5deg)' : 'rotate(1.5deg)',
-                  border: '2px solid rgba(255,255,255,0.12)',
-                }}>
-                <img src={img} alt="" className="w-full h-full object-cover"/>
+                  borderRadius: '16px',
+                  border: '2px solid rgba(255,255,255,0.1)',
+                  aspectRatio: i % 2 === 0 ? '3/4' : '4/3',
+                  transform: ['-2deg', '1.5deg', '1deg', '-1.5deg'][i],
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
+                }}
+              >
+                <img src={img} alt="" className="w-full h-full object-cover" />
+                <div
+                  className="absolute inset-0"
+                  style={{ background: 'linear-gradient(0deg, rgba(42,27,18,0.4) 0%, transparent 50%)' }}
+                />
               </div>
             ))}
           </div>
+          {/* Fade overlay on left edge */}
+          <div
+            className="absolute inset-y-0 left-0 w-24"
+            style={{ background: 'linear-gradient(90deg, rgba(30,17,10,0.88) 0%, transparent 100%)' }}
+          />
         </div>
 
-        {/* Hero indicator dots */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        {/* Slide indicators */}
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-2 z-10">
           {HERO_IMGS.map((_, i) => (
-            <button key={i} onClick={() => setHeroIdx(i)}
-              className="transition-all duration-300 rounded-full"
+            <button
+              key={i}
+              onClick={() => setHeroIdx(i)}
+              className="rounded-full transition-all duration-400"
               style={{
-                width: i === heroIdx ? '24px' : '6px',
-                height: '6px',
-                background: i === heroIdx ? 'var(--c-gold-400)' : 'rgba(255,255,255,0.35)',
-              }}/>
+                width: i === heroIdx ? '28px' : '7px',
+                height: '7px',
+                background: i === heroIdx ? 'var(--c-gold-400)' : 'rgba(255,255,255,0.3)',
+                transitionDuration: '0.4s',
+              }}
+            />
           ))}
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════
           STATS STRIP
-      ════════════════════════════════════════════════════════ */}
-      <section style={{background:'var(--c-brown-800)'}}>
-        <div className="divider-gold"/>
-        <div className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+      ══════════════════════════════════════════════════════ */}
+      <section style={{ background: 'var(--c-brown-800)', position: 'relative', zIndex: 2, marginTop: '-1px' }}>
+        <div className="divider-gold" />
+        <div className="max-w-7xl mx-auto px-6 py-7 grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
-            { num:'500+',  label:'Pengrajin UMKM' },
-            { num:'2,000+',label:'Produk Sasirangan' },
-            { num:'15+',   label:'Motif Tradisional' },
-            { num:'10K+',  label:'Pembeli Puas' },
+            { num: '500+',   label: 'Pengrajin UMKM' },
+            { num: '2.000+', label: 'Produk Sasirangan' },
+            { num: '15+',    label: 'Motif Tradisional' },
+            { num: '10K+',   label: 'Pembeli Puas' },
           ].map(s => (
-            <div key={s.num} className="text-center py-2">
-              <p className="font-display text-2xl font-semibold" style={{color:'var(--c-gold-400)'}}>{s.num}</p>
-              <p className="text-xs mt-0.5" style={{color:'rgba(255,255,255,0.55)', fontFamily:'var(--font-body)'}}>{s.label}</p>
+            <div key={s.num} className="text-center">
+              <p className="font-display text-2xl font-semibold" style={{ color: 'var(--c-gold-400)' }}>
+                {s.num}
+              </p>
+              <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)' }}>
+                {s.label}
+              </p>
             </div>
           ))}
         </div>
-        <div className="divider-gold"/>
+        <div className="divider-gold" />
       </section>
 
-      {/* ════════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════
           MOTIF CATEGORIES
-      ════════════════════════════════════════════════════════ */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="text-center mb-10">
-          <p className="section-label mb-2">Koleksi Motif</p>
-          <h2 className="section-title">Jelajahi Kekayaan Motif Sasirangan</h2>
+      ══════════════════════════════════════════════════════ */}
+      <section className="max-w-7xl mx-auto px-6 py-18" style={{ paddingTop: '4.5rem', paddingBottom: '4.5rem' }}>
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <p className="section-label mb-2">Jelajahi Motif</p>
+            <h2 className="section-title">Kekayaan Motif Sasirangan</h2>
+          </div>
+          <Link to="/products" className="hidden md:flex items-center gap-1.5 text-sm font-medium hover:underline" style={{ color: 'var(--c-brown-500)', fontFamily: 'var(--font-body)' }}>
+            Semua produk <ArrowRight size={14} />
+          </Link>
         </div>
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
-          {MOTIF_CONFIG.map(({ key, emoji, color, text }, i) => (
-            <Link key={key} to={`/products?motif_category=${key}`}
-              className="group flex flex-col items-center gap-2 p-4 rounded-2xl transition-all duration-200 hover:scale-105 hover:shadow-warm"
-              style={{background: color, border:`1px solid ${color}`}}>
-              <span className="text-2xl" style={{filter:'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'}}>
-                {emoji}
-              </span>
-              <span className="text-xs font-semibold text-center leading-tight"
-                style={{color: text, fontFamily:'var(--font-body)'}}>
-                {MOTIF_LABELS[key]}
-              </span>
-            </Link>
+        <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-8 gap-3">
+          {MOTIF_CONFIG.map((m, i) => (
+            <MotifCard key={m.key} motif={m} index={i} />
           ))}
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════
+          CUSTOM ORDER BANNER
+      ══════════════════════════════════════════════════════ */}
+      <section className="max-w-7xl mx-auto px-6 pb-16">
+        <CustomOrderBanner />
+      </section>
+
+      {/* ══════════════════════════════════════════════════════
           FEATURED PRODUCTS
-      ════════════════════════════════════════════════════════ */}
-      <section className="py-16" style={{background:'white'}}>
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16" style={{ background: 'white' }}>
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-end justify-between mb-10">
             <div>
               <p className="section-label mb-2">Pilihan Terbaik</p>
               <h2 className="section-title">Produk Unggulan</h2>
             </div>
-            <Link to="/products" className="btn-outline text-sm flex items-center gap-2 hidden md:flex">
-              Lihat Semua <ArrowRight size={15}/>
+            <Link to="/products" className="btn-outline text-sm hidden md:flex items-center gap-2">
+              Lihat Semua <ArrowRight size={14} />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8">
             {loading
-              ? Array(8).fill(0).map((_,i) => <ProductSkeleton key={i}/>)
-              : products.map((p,i) => <ProductCard key={p.id} product={p} index={i}/>)
+              ? Array(8).fill(0).map((_, i) => <ProductSkeleton key={i} />)
+              : products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)
             }
           </div>
-          <div className="mt-8 text-center md:hidden">
+
+          <div className="mt-10 text-center md:hidden">
             <Link to="/products" className="btn-primary inline-flex items-center gap-2">
-              Lihat Semua <ArrowRight size={15}/>
+              Lihat Semua Produk <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════
           COLLECTIONS
-      ════════════════════════════════════════════════════════ */}
+      ══════════════════════════════════════════════════════ */}
       {collections.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 py-16">
           <div className="text-center mb-10">
@@ -347,27 +521,34 @@ export default function HomePage() {
             <h2 className="section-title">Koleksi Spesial</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {collections.slice(0,6).map((col, i) => (
-              <Link key={col.id} to={`/products?collection=${col.slug}`}
+            {collections.slice(0, 6).map((col, i) => (
+              <Link
+                key={col.id}
+                to={`/products?collection=${col.slug}`}
                 className="group relative rounded-2xl overflow-hidden"
-                style={{aspectRatio: i === 0 ? '16/7' : '4/3', gridColumn: i === 0 ? 'span 2 / span 2' : undefined}}>
+                style={{
+                  aspectRatio: i === 0 ? '16/7' : '4/3',
+                  gridColumn: i === 0 ? 'span 2 / span 2' : undefined,
+                }}
+              >
                 <img
-                  src={col.banner_image || PRODUCT_IMGS[i % PRODUCT_IMGS.length]}
+                  src={col.banner_image || FABRIC_IMGS[i % FABRIC_IMGS.length]}
                   alt={col.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 flex items-end p-5"
-                  style={{background:'linear-gradient(0deg, rgba(42,27,18,0.75) 0%, transparent 60%)'}}>
+                <div
+                  className="absolute inset-0 flex items-end p-5"
+                  style={{ background: 'linear-gradient(0deg, rgba(42,27,18,0.8) 0%, transparent 60%)' }}
+                >
                   <div>
-                    <h3 className="font-display text-white text-lg font-semibold leading-tight">{col.name}</h3>
-                    {col.description && (
-                      <p className="text-xs mt-1 line-clamp-1" style={{color:'rgba(255,255,255,0.65)', fontFamily:'var(--font-body)'}}>
-                        {col.description}
-                      </p>
-                    )}
-                    <span className="inline-flex items-center gap-1 mt-2 text-xs font-medium"
-                      style={{color:'var(--c-gold-300)', fontFamily:'var(--font-body)'}}>
-                      Lihat Koleksi <ArrowRight size={12}/>
+                    <h3 className="font-display text-white text-lg font-semibold leading-tight">
+                      {col.name}
+                    </h3>
+                    <span
+                      className="inline-flex items-center gap-1 mt-2 text-xs font-semibold"
+                      style={{ color: 'var(--c-gold-300)', fontFamily: 'var(--font-body)' }}
+                    >
+                      Lihat Koleksi <ArrowRight size={12} />
                     </span>
                   </div>
                 </div>
@@ -377,31 +558,73 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* ════════════════════════════════════════════════════════
-          CTA SELLER
-      ════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden" style={{background:'var(--c-brown-800)'}}>
-        <div className="absolute inset-0 batik-bg opacity-20"/>
-        <div className="divider-gold"/>
+      {/* ══════════════════════════════════════════════════════
+          HOW IT WORKS
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16" style={{ background: 'var(--c-sand-200)' }}>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <p className="section-label mb-2">Cara Berbelanja</p>
+            <h2 className="section-title">Mudah &amp; Terpercaya</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { step: '01', title: 'Pilih Produk', desc: 'Jelajahi ribuan produk Sasirangan dari pengrajin terverifikasi' },
+              { step: '02', title: 'Pesan &amp; Bayar', desc: 'Pembayaran aman dengan berbagai metode yang tersedia' },
+              { step: '03', title: 'Diproses', desc: 'Pengrajin memproses pesanan Anda dengan penuh perhatian' },
+              { step: '04', title: 'Terima Produk', desc: 'Produk dikirim langsung ke pintu Anda di seluruh Indonesia' },
+            ].map((item, i) => (
+              <div key={i} className="text-center">
+                <div
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                  style={{ background: 'var(--c-brown-800)' }}
+                >
+                  <span className="font-display font-semibold text-sm" style={{ color: 'var(--c-gold-400)' }}>
+                    {item.step}
+                  </span>
+                </div>
+                <h4 className="font-display text-base font-semibold mb-2" style={{ color: 'var(--c-brown-800)' }}
+                  dangerouslySetInnerHTML={{ __html: item.title }} />
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--c-brown-400)', fontFamily: 'var(--font-body)' }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════
+          SELLER CTA
+      ══════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden" style={{ background: 'var(--c-brown-800)' }}>
+        <div className="absolute inset-0 batik-bg opacity-20" />
+        <div className="divider-gold" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 py-16 text-center">
-          <Package size={32} className="mx-auto mb-4" style={{color:'var(--c-gold-400)'}}/>
+          <Package size={36} className="mx-auto mb-5" style={{ color: 'var(--c-gold-400)' }} />
           <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-4">
             Anda Pengrajin Sasirangan?
           </h2>
-          <p className="text-base mb-8" style={{color:'rgba(255,255,255,0.65)', fontFamily:'var(--font-body)', maxWidth:'480px', margin:'0 auto 2rem'}}>
+          <p
+            className="text-base mb-8 mx-auto"
+            style={{ color: 'rgba(255,255,255,0.62)', fontFamily: 'var(--font-body)', maxWidth: '440px' }}
+          >
             Bergabunglah dengan ratusan pengrajin UMKM Banjar. Jual produk Anda ke seluruh Indonesia secara gratis.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Link to="/register?role=seller" className="btn-gold flex items-center gap-2">
-              Mulai Jual Sekarang <ArrowRight size={16}/>
+              Mulai Jual Sekarang <ArrowRight size={16} />
             </Link>
-            <Link to="/shops" className="btn-outline flex items-center gap-2"
-              style={{borderColor:'rgba(255,255,255,0.35)', color:'white'}}>
+            <Link
+              to="/shops"
+              className="btn-outline flex items-center gap-2"
+              style={{ borderColor: 'rgba(255,255,255,0.32)', color: 'white' }}
+            >
               Lihat Pengrajin Aktif
             </Link>
           </div>
         </div>
-        <div className="divider-gold"/>
+        <div className="divider-gold" />
       </section>
 
     </div>
