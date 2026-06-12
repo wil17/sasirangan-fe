@@ -85,8 +85,8 @@ export default function PublicLayout() {
       style={{ backgroundColor: "var(--c-sand-100)" }}
     >
       {/* ── Announcement bar ─────────────────────────────────────── */}
-      <div className="trust-strip text-white text-xs py-2 px-4 text-center hidden md:block">
-        <span className="opacity-80">
+      <div className="trust-strip text-xs py-2 px-4 text-center hidden md:block">
+        <span className="font-semibold tracking-wide">
           🧵 Sasirangan Asli Banjar &nbsp;·&nbsp; 🌿 Pewarna Alam &nbsp;·&nbsp;
           🏅 Produk UMKM Terverifikasi &nbsp;·&nbsp; 🚚 Pengiriman ke Seluruh
           Indonesia

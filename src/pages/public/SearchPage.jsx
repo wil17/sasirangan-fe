@@ -57,12 +57,12 @@ export default function SearchPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari produk, motif, atau toko..."
-              className="w-full pl-12 pr-4 py-3 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white shadow-sm"
+              className="w-full pl-12 pr-4 py-3 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033] bg-white shadow-sm"
             />
           </div>
           <button
             type="submit"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-xl font-medium text-sm"
+            className="bg-[#5C4033] hover:bg-[#3F2A1E] text-white px-6 rounded-xl font-medium text-sm"
           >
             Cari
           </button>
@@ -82,7 +82,7 @@ export default function SearchPage() {
                 <button
                   key={val}
                   onClick={() => setSearchParams({ q, type: val })}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${type === val ? "bg-white text-purple-600 shadow-sm" : "text-gray-600"}`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${type === val ? "bg-white text-[#5C4033] shadow-sm" : "text-gray-600"}`}
                 >
                   {label}
                 </button>
@@ -131,7 +131,7 @@ export default function SearchPage() {
                           to={`/products/${p.slug}`}
                           className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100"
                         >
-                          <div className="h-40 bg-purple-50 flex items-center justify-center overflow-hidden">
+                          <div className="h-40 bg-[#FAF7F4] flex items-center justify-center overflow-hidden">
                             {p.images?.[0]?.image_url ? (
                               <img
                                 src={p.images[0].image_url}
@@ -146,7 +146,7 @@ export default function SearchPage() {
                             <h3 className="text-sm font-medium text-gray-800 line-clamp-2 mb-1">
                               {p.name}
                             </h3>
-                            <p className="text-purple-600 font-bold text-sm">
+                            <p className="text-[#5C4033] font-bold text-sm">
                               Rp {p.base_price?.toLocaleString("id-ID")}
                             </p>
                             {p.shop && (
@@ -177,7 +177,7 @@ export default function SearchPage() {
                           to={`/shops/${shop.slug}`}
                           className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex items-center gap-4"
                         >
-                          <div className="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <div className="w-14 h-14 rounded-full bg-[#F0E8DF] flex items-center justify-center overflow-hidden flex-shrink-0">
                             {shop.logo ? (
                               <img
                                 src={shop.logo}
@@ -185,7 +185,7 @@ export default function SearchPage() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <span className="text-xl font-bold text-purple-600">
+                              <span className="text-xl font-bold text-[#5C4033]">
                                 {shop.name?.[0]?.toUpperCase()}
                               </span>
                             )}

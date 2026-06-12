@@ -56,8 +56,8 @@ export default function BuyerOrdersPage() {
             }
             className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
               activeStatus === tab.value
-                ? "bg-purple-600 text-white"
-                : "bg-white border border-gray-200 text-gray-600 hover:border-purple-300"
+                ? "bg-[#5C4033] text-white"
+                : "bg-white border border-gray-200 text-gray-600 hover:border-[#C9AD93]"
             }`}
           >
             {tab.label}
@@ -80,7 +80,7 @@ export default function BuyerOrdersPage() {
           <p className="font-medium">Belum ada pesanan</p>
           <Link
             to="/products"
-            className="text-purple-600 text-sm mt-2 inline-block hover:underline"
+            className="text-[#5C4033] text-sm mt-2 inline-block hover:underline"
           >
             Mulai belanja
           </Link>
@@ -118,7 +118,7 @@ export default function BuyerOrdersPage() {
                 <div className="px-5 py-4">
                   {order.items?.slice(0, 2).map((item) => (
                     <div key={item.id} className="flex items-center gap-3 mb-3">
-                      <div className="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 bg-[#FAF7F4] rounded-lg flex items-center justify-center shrink-0">
                         {item.product_image ? (
                           <img
                             src={item.product_image}
@@ -161,14 +161,14 @@ export default function BuyerOrdersPage() {
                     {order.status === "pending" && (
                       <Link
                         to={`/buyer/orders/${order.id}`}
-                        className="bg-purple-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-purple-700 transition"
+                        className="bg-[#5C4033] text-white text-sm px-4 py-2 rounded-lg hover:bg-[#3F2A1E] transition"
                       >
                         Bayar Sekarang
                       </Link>
                     )}
                     <Link
                       to={`/buyer/orders/${order.id}`}
-                      className="border border-gray-200 text-gray-600 text-sm px-4 py-2 rounded-lg hover:border-purple-300 transition"
+                      className="border border-gray-200 text-gray-600 text-sm px-4 py-2 rounded-lg hover:border-[#C9AD93] transition"
                     >
                       Detail
                     </Link>

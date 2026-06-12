@@ -117,7 +117,7 @@ export default function BuyerOrderDetailPage() {
             <button
               onClick={() => handlePayment("pay")}
               disabled={paying}
-              className="flex-1 bg-purple-600 text-white py-2.5 rounded-lg font-medium hover:bg-purple-700 transition disabled:opacity-50"
+              className="flex-1 bg-[#5C4033] text-white py-2.5 rounded-lg font-medium hover:bg-[#3F2A1E] transition disabled:opacity-50"
             >
               {paying ? "Memproses..." : "💳 Bayar Sekarang"}
             </button>
@@ -142,7 +142,7 @@ export default function BuyerOrderDetailPage() {
             key={item.id}
             className="flex items-center gap-3 px-5 py-4 border-b last:border-0"
           >
-            <div className="w-14 h-14 bg-purple-50 rounded-lg flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 bg-[#FAF7F4] rounded-lg flex items-center justify-center shrink-0">
               {item.product_image ? (
                 <img
                   src={item.product_image}
@@ -230,7 +230,7 @@ export default function BuyerOrderDetailPage() {
               <div key={i} className="flex gap-3">
                 <div className="flex flex-col items-center">
                   <div
-                    className={`w-3 h-3 rounded-full mt-0.5 ${i === 0 ? "bg-purple-600" : "bg-gray-300"}`}
+                    className={`w-3 h-3 rounded-full mt-0.5 ${i === 0 ? "bg-[#5C4033]" : "bg-gray-300"}`}
                   />
                   {i < order.tracking.length - 1 && (
                     <div className="w-0.5 flex-1 bg-gray-200 mt-1" />

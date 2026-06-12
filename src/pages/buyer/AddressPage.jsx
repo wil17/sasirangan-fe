@@ -99,7 +99,7 @@ export default function AddressPage() {
         <h1 className="text-2xl font-bold text-gray-800">Alamat Saya</h1>
         <button
           onClick={openCreate}
-          className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
+          className="bg-[#5C4033] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2"
         >
           <span>+</span> Tambah Alamat
         </button>
@@ -111,7 +111,7 @@ export default function AddressPage() {
           <p className="text-gray-500 mb-4">Belum ada alamat tersimpan</p>
           <button
             onClick={openCreate}
-            className="bg-purple-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium"
+            className="bg-[#5C4033] text-white px-6 py-2.5 rounded-lg text-sm font-medium"
           >
             Tambah Alamat
           </button>
@@ -133,7 +133,7 @@ export default function AddressPage() {
                       {addr.label}
                     </span>
                     {addr.is_primary && (
-                      <span className="text-xs bg-purple-100 text-purple-600 px-2 py-0.5 rounded font-medium">
+                      <span className="text-xs bg-[#F0E8DF] text-[#5C4033] px-2 py-0.5 rounded font-medium">
                         Utama
                       </span>
                     )}
@@ -147,7 +147,7 @@ export default function AddressPage() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => openEdit(addr)}
-                    className="text-purple-600 text-sm hover:underline"
+                    className="text-[#5C4033] text-sm hover:underline"
                   >
                     Edit
                   </button>
@@ -213,7 +213,7 @@ export default function AddressPage() {
                   </label>
                   <input
                     {...f("label")}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     placeholder="Rumah / Kantor"
                   />
                 </div>
@@ -223,7 +223,7 @@ export default function AddressPage() {
                   </label>
                   <input
                     {...f("recipient_name")}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function AddressPage() {
                 </label>
                 <input
                   {...f("phone")}
-                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   placeholder="08xxx"
                 />
               </div>
@@ -244,7 +244,7 @@ export default function AddressPage() {
                 <textarea
                   {...f("address")}
                   rows={2}
-                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
@@ -254,7 +254,7 @@ export default function AddressPage() {
                   </label>
                   <input
                     {...f("city")}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
                 <div>
@@ -263,7 +263,7 @@ export default function AddressPage() {
                   </label>
                   <input
                     {...f("province")}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
                 <div>
@@ -272,7 +272,7 @@ export default function AddressPage() {
                   </label>
                   <input
                     {...f("postal_code")}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
               </div>
@@ -283,7 +283,7 @@ export default function AddressPage() {
                   onChange={(e) =>
                     setForm((p) => ({ ...p, is_primary: e.target.checked }))
                   }
-                  className="w-4 h-4 accent-purple-600"
+                  className="w-4 h-4 accent-[#5C4033]"
                 />
                 <span className="text-sm text-gray-700">
                   Jadikan alamat utama
@@ -300,7 +300,7 @@ export default function AddressPage() {
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="flex-1 bg-purple-600 hover:bg-purple-700 disabled:opacity-60 text-white rounded-lg py-2.5 text-sm font-medium"
+                className="flex-1 bg-[#5C4033] hover:bg-[#3F2A1E] disabled:opacity-60 text-white rounded-lg py-2.5 text-sm font-medium"
               >
                 {saving ? "Menyimpan..." : editId ? "Simpan" : "Tambah"}
               </button>

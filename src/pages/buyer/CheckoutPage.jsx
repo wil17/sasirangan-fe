@@ -132,14 +132,14 @@ export default function CheckoutPage() {
               <h2 className="font-bold text-gray-800">Alamat Pengiriman</h2>
               <button
                 onClick={() => setShowAddForm(!showAddForm)}
-                className="text-purple-600 text-sm hover:underline"
+                className="text-[#5C4033] text-sm hover:underline"
               >
                 + Tambah Alamat
               </button>
             </div>
 
             {showAddForm && (
-              <div className="border rounded-lg p-4 mb-4 bg-purple-50 space-y-3">
+              <div className="border rounded-lg p-4 mb-4 bg-[#FAF7F4] space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="text-xs text-gray-600 mb-1 block">
@@ -150,7 +150,7 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setNewAddress((p) => ({ ...p, label: e.target.value }))
                       }
-                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     />
                   </div>
                   <div>
@@ -165,7 +165,7 @@ export default function CheckoutPage() {
                           recipient_name: e.target.value,
                         }))
                       }
-                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     />
                   </div>
                 </div>
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
                     onChange={(e) =>
                       setNewAddress((p) => ({ ...p, phone: e.target.value }))
                     }
-                    className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
                 <div>
@@ -191,7 +191,7 @@ export default function CheckoutPage() {
                       setNewAddress((p) => ({ ...p, address: e.target.value }))
                     }
                     rows={2}
-                    className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                   />
                 </div>
                 <div className="grid grid-cols-3 gap-3">
@@ -204,7 +204,7 @@ export default function CheckoutPage() {
                       onChange={(e) =>
                         setNewAddress((p) => ({ ...p, city: e.target.value }))
                       }
-                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     />
                   </div>
                   <div>
@@ -219,7 +219,7 @@ export default function CheckoutPage() {
                           province: e.target.value,
                         }))
                       }
-                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     />
                   </div>
                   <div>
@@ -234,14 +234,14 @@ export default function CheckoutPage() {
                           postal_code: e.target.value,
                         }))
                       }
-                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full border rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                     />
                   </div>
                 </div>
                 <div className="flex gap-2">
                   <button
                     onClick={handleAddAddress}
-                    className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                    className="bg-[#5C4033] text-white px-4 py-2 rounded-lg text-sm font-medium"
                   >
                     Simpan
                   </button>
@@ -265,7 +265,7 @@ export default function CheckoutPage() {
                   <div
                     key={addr.id}
                     onClick={() => setSelectedAddress(addr)}
-                    className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${selectedAddress?.id === addr.id ? "border-purple-500 bg-purple-50" : "border-gray-100 hover:border-gray-300"}`}
+                    className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${selectedAddress?.id === addr.id ? "border-[#5C4033] bg-[#FAF7F4]" : "border-gray-100 hover:border-gray-300"}`}
                   >
                     <div className="flex items-start justify-between">
                       <div>
@@ -277,7 +277,7 @@ export default function CheckoutPage() {
                             {addr.label}
                           </span>
                           {addr.is_primary && (
-                            <span className="text-xs bg-purple-100 text-purple-600 px-2 py-0.5 rounded">
+                            <span className="text-xs bg-[#F0E8DF] text-[#5C4033] px-2 py-0.5 rounded">
                               Utama
                             </span>
                           )}
@@ -289,10 +289,10 @@ export default function CheckoutPage() {
                         </p>
                       </div>
                       <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-1 ${selectedAddress?.id === addr.id ? "border-purple-500" : "border-gray-300"}`}
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-1 ${selectedAddress?.id === addr.id ? "border-[#5C4033]" : "border-gray-300"}`}
                       >
                         {selectedAddress?.id === addr.id && (
-                          <div className="w-2.5 h-2.5 rounded-full bg-purple-500" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-[#FAF7F4]0" />
                         )}
                       </div>
                     </div>
@@ -310,7 +310,7 @@ export default function CheckoutPage() {
                 <div
                   key={opt.code}
                   onClick={() => setSelectedShipping(opt)}
-                  className={`border-2 rounded-lg p-3 cursor-pointer flex items-center justify-between ${selectedShipping.code === opt.code ? "border-purple-500 bg-purple-50" : "border-gray-100 hover:border-gray-300"}`}
+                  className={`border-2 rounded-lg p-3 cursor-pointer flex items-center justify-between ${selectedShipping.code === opt.code ? "border-[#5C4033] bg-[#FAF7F4]" : "border-gray-100 hover:border-gray-300"}`}
                 >
                   <div>
                     <p className="font-medium text-sm text-gray-800">
@@ -323,10 +323,10 @@ export default function CheckoutPage() {
                       Rp {opt.cost.toLocaleString("id-ID")}
                     </span>
                     <div
-                      className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${selectedShipping.code === opt.code ? "border-purple-500" : "border-gray-300"}`}
+                      className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${selectedShipping.code === opt.code ? "border-[#5C4033]" : "border-gray-300"}`}
                     >
                       {selectedShipping.code === opt.code && (
-                        <div className="w-2 h-2 rounded-full bg-purple-500" />
+                        <div className="w-2 h-2 rounded-full bg-[#FAF7F4]0" />
                       )}
                     </div>
                   </div>
@@ -343,7 +343,7 @@ export default function CheckoutPage() {
             <div className="space-y-3">
               {cartItems.map((item) => (
                 <div key={item.id} className="flex gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-purple-50 flex items-center justify-center overflow-hidden flex-shrink-0 text-xl">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF7F4] flex items-center justify-center overflow-hidden flex-shrink-0 text-xl">
                     {item.image ? (
                       <img
                         src={item.image}
@@ -381,7 +381,7 @@ export default function CheckoutPage() {
                 onChange={(e) => setBuyerNotes(e.target.value)}
                 rows={2}
                 placeholder="Pesan khusus untuk seller..."
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
               />
             </div>
           </div>
@@ -406,7 +406,7 @@ export default function CheckoutPage() {
             <div className="border-t pt-3 mb-5">
               <div className="flex justify-between font-bold text-gray-800">
                 <span>Total</span>
-                <span className="text-purple-600 text-lg">
+                <span className="text-[#5C4033] text-lg">
                   Rp {total.toLocaleString("id-ID")}
                 </span>
               </div>
@@ -420,7 +420,7 @@ export default function CheckoutPage() {
             <button
               onClick={handleCheckout}
               disabled={submitting || !selectedAddress}
-              className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60 text-white py-3 rounded-xl font-medium"
+              className="w-full bg-[#5C4033] hover:bg-[#3F2A1E] disabled:opacity-60 text-white py-3 rounded-xl font-medium"
             >
               {submitting ? "Memproses..." : "Bayar Sekarang"}
             </button>

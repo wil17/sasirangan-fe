@@ -101,7 +101,7 @@ export default function SellerChatPage() {
             <div className="p-4 border-b flex items-center justify-between">
               <p className="text-sm font-semibold text-gray-700">Percakapan</p>
               {conversations.filter((c) => c.unread > 0).length > 0 && (
-                <span className="text-xs bg-purple-600 text-white px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-[#5C4033] text-white px-2 py-0.5 rounded-full">
                   {conversations.filter((c) => c.unread > 0).length} belum
                   dibaca
                 </span>
@@ -127,7 +127,7 @@ export default function SellerChatPage() {
                   <div
                     key={conv.id}
                     onClick={() => setSelectedConv(conv)}
-                    className={`p-4 cursor-pointer border-b hover:bg-gray-50 ${selectedConv?.id === conv.id ? "bg-purple-50 border-l-2 border-l-purple-500" : ""}`}
+                    className={`p-4 cursor-pointer border-b hover:bg-gray-50 ${selectedConv?.id === conv.id ? "bg-[#FAF7F4] border-l-2 border-l-[#5C4033]" : ""}`}
                   >
                     <div className="flex items-start gap-3">
                       <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm flex-shrink-0">
@@ -143,7 +143,7 @@ export default function SellerChatPage() {
                           </span>
                         </div>
                         {conv.product && (
-                          <p className="text-xs text-purple-500 truncate">
+                          <p className="text-xs text-[#9C6644] truncate">
                             re: {conv.product.name}
                           </p>
                         )}
@@ -152,7 +152,7 @@ export default function SellerChatPage() {
                         </p>
                       </div>
                       {conv.unread > 0 && (
-                        <span className="w-5 h-5 bg-purple-600 text-white text-xs rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="w-5 h-5 bg-[#5C4033] text-white text-xs rounded-full flex items-center justify-center flex-shrink-0">
                           {conv.unread}
                         </span>
                       )}
@@ -211,7 +211,7 @@ export default function SellerChatPage() {
                           <div
                             className={`max-w-xs lg:max-w-md px-3 py-2 rounded-2xl text-sm ${
                               msg.is_mine
-                                ? "bg-purple-600 text-white rounded-br-sm"
+                                ? "bg-[#5C4033] text-white rounded-br-sm"
                                 : "bg-gray-100 text-gray-800 rounded-bl-sm"
                             }`}
                           >
@@ -222,7 +222,7 @@ export default function SellerChatPage() {
                             )}
                             <p className="leading-relaxed">{msg.message}</p>
                             <p
-                              className={`text-xs mt-1 ${msg.is_mine ? "text-purple-200" : "text-gray-400"} text-right`}
+                              className={`text-xs mt-1 ${msg.is_mine ? "text-[#DECCBA]" : "text-gray-400"} text-right`}
                             >
                               {formatTime(msg.created_at)}
                               {msg.is_mine && msg.is_read && (
@@ -245,13 +245,13 @@ export default function SellerChatPage() {
                       onKeyDown={handleKeyDown}
                       rows={1}
                       placeholder="Balas pesan... (Enter untuk kirim)"
-                      className="flex-1 border rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="flex-1 border rounded-xl px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[#5C4033]"
                       style={{ maxHeight: "100px" }}
                     />
                     <button
                       onClick={sendReply}
                       disabled={!reply.trim() || sending}
-                      className="bg-purple-600 hover:bg-purple-700 disabled:opacity-40 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                      className="bg-[#5C4033] hover:bg-[#3F2A1E] disabled:opacity-40 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                     >
                       <svg
                         className="w-4 h-4 rotate-90"
